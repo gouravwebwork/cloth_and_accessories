@@ -5,7 +5,7 @@ function Mission() {
      <div className=' pb-20 text-center '>
     
         <h1 className='text-left text-white text-3xl ml-10 mb-2'>Our Mission</h1>
-        <p className='text-yellow-400 ml-10 mr-100 text-left'>
+        <p className='text-yellow-400 mx-10 md:mr-100 text-left'>
             Our mission is to deliver stylish,
              durable, and affordable fashion while
               providing an easy and enjoyable shopping experience

@@ -32,47 +32,53 @@ function AddToCart() {
    }
 
   return (
-    <div className='bg-gray-300 mt-30 mb-15 mx-10 '>
+    <div className='flex justify-between md:flex-row flex-col w-100vw  md:mt-30 my-5 md:mx-10  '>
 
-      <div className='relative pt-5'>
-        <h1 className='absolute left-40  font-bold text-xl'>Product Name</h1>
-        <h1 className='absolute left-112 font-bold text-xl'>Price</h1>
-        <h1 className='absolute left-132 font-bold text-xl'>Quantity</h1>
+<div className='md:w-[55vw] flex flex-col gap-2 border-1 px-1'>
+      <div className=' w-full border-b-2  flex justify-start md:pl-14 gap-20'>
+        <h1 className=' font-bold text-xl'>Product Name</h1>
+        <h1 className=' font-bold text-xl'>Price</h1>
+        <h1 className=' font-bold text-xl'>Quantity</h1>
       </div>
 
-      <div className='flex flex-row gap-10 ml-15 py-5 '>
 
         <div className=''>
-          <h1 className=' w-[50vw]  text-2xl  text-black font-bold text-center '>
+
+          <div className='w-full flex flex-col items-center gap-2   '>
+          <h1 className='font-bold text-2xl text-center'>
             {message}
-             </h1>
+          </h1>
+
            <button onClick={()=>{
             navigate('/explore')
            }}
-           className='ml-50  border-gray-500 bg-yellow-400 text-xl px-2 rounded-md'>
+           className='px-2 border-1 rounded-sm hover:bg-yellow-300'>
             {button}
            </button>
-         
+         </div>
 
           {cart.map((ele) => {
             return (
 
               <div key={ele._id}
-                className='bg-white w-[50vw] mt-1 max-w-4xl border  flex items-center
-                 justify-between p-2 overflow-hidden  text-gray-500 rounded'>
+                className='border-b-1  text-gray-500 rounded my-1'>
 
-                <div className='flex items-center gap-4'>
+                <div className='flex md:px-10 px-2 justify-between items-center '>
+
+
+                  <div className='flex items-center gap-2 ml-2'>
                   <img   src={`http://localhost:3000/${ele.productImage.replaceAll("\\", "/")}`}
                      alt={ele.productName} 
-                       className="h-20 w-20 object-cover rounded"
+                       className="h-10 w-10 object-contain "
                        />
                   <h1 className='text-lg font-medium'>{ele.productName}</h1>
-                </div>
+              </div>
 
-                <div className='flex gap-8 '>
-                  <h1 className='text-lg'>₹{ele.productPrice}</h1>
+             
+                  <h1 className='text-lg '>₹{ele.productPrice}</h1>
 
-                  <div className='flex items-center gap-2'>
+
+                  <div className='flex items-center gap-2 '>
                     <GoPlusCircle onClick={() => {
                       quantityInc(ele._id);
                     }} />
@@ -83,11 +89,14 @@ function AddToCart() {
                       quantityDec(ele._id);
                     }}
                     />
+            
                   </div>
+
+                  
                   <h1 onClick={() => {
                     removeProduct(ele._id);
                   }}
-                    className='flex items-center border-1 hover:bg-gray-800 hover:text-white'
+                    className='hidden md:flex items-center border-1 hover:bg-gray-800 hover:text-white'
                   >Remove <AiTwotoneDelete /></h1>
                 </div>
 
@@ -95,8 +104,10 @@ function AddToCart() {
             )
           })}
         </div>
+</div>
 
-        <div className='bg-white min-h-[100px] w-[30vw] mt-2'>
+{/* second div start here*/}
+        <div className='bg-white md:w-[30vw] mt-2 shadow-[-10px_10px_10px_0px_gray]'>
           <h1 className='text-2xl font-bold text-center mt-2 mb-5 underline'>Order Summary</h1>
           {cart.map((ele, index) => {
             return (
@@ -129,7 +140,7 @@ function AddToCart() {
         </div>
 
 
-      </div>
+    
 
     </div>
   )

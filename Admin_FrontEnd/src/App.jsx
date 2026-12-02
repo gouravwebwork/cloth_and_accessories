@@ -5,7 +5,7 @@ import Navbar from './Components/Navbar'
 import Footer from './Components/Footer'
 import Dashboard from './Components/Dashboard'
 import ProductUpload from './Components/ProductUpload'
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import ProtectedRoute from "./Components/ProtectedRoute";
 function App() {
   return (
@@ -13,8 +13,10 @@ function App() {
       <Navbar />
 
       <Routes>
+      <Route path='/' element={<Navigate to="/login" replace />} />
         <Route path='login' element={<Login />} />
         <Route path='register' element={<Register />} />
+
         <Route
           path="/dashboard"
           element={

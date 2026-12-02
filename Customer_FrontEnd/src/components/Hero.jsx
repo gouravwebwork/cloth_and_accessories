@@ -8,43 +8,63 @@ function Hero() {
 const navigate = useNavigate();
 
   return (
-    <div className='flex  bg-gray-700 bg-gradient-to-r from-slate-800 via-slate-700 to-gray-900 pb-20 w-full   '>
+    <div className='w-[98vw] flex pb-10 '>
 
-<div className='w-1/2  '>
-  <h1 className='mt-30 ml-11 text-5xl text-white'>NEW ARRIVALS</h1>
-  <h1 className='pt-5 pl-10 text-8xl underline decoration-yellow-400 text-white'>Elevate </h1>
+<div className='w-[100vw]  md:w-[60vw]'>
+  <h1 className=' bg-green flex md:mt-30 md:ml-11 md:text-7xl text-white 
+  text-[35px] mt-4 ml-5 
+  '>NEW ARRIVALS</h1>
+
+  <div className='flex   items-center'>
+  <h1 className=' md:pl-10 md:text-6xl underline decoration-yellow-400 text-white
+  text-[50px]   pl-5
+  '>Elevate </h1>
   <br />
-    <h1 className='text-yellow-500 text-8xl absolute top-50 left-90'>Your Style</h1>
+    <h1 className='text-[50px] md:text-7xl text-yellow-500
+    
+    '>Your Style</h1>
+</div>
 
-  <p className='pl-10 mt-10 text-yellow-400 text-2xl'>Discover premium clothing designed for every occasion.
+  <p className='md:text-[20px]  md:pl-10 mt-5 text-yellow-400 text-2xl
+  text-[20px] px-5
+  '>Discover premium clothing designed for every occasion.
 Shop the latest trends with comfort, quality, and confidence.</p>
-<div className='flex ml-10 mt-10 gap-15'>
+
+<div className=' flex gap-30 ml-10 mt-10 
+'>
   
 <button onClick={()=>{
   navigate('/checkOut');
 }}
-className='border-2 w-[200px] flex items-center justify-center text-white py-5 hover:bg-yellow-500 hover:text-gray-800
-active:scale-95
-transition duration-300 rounded-lg'> <ShoppingBag />Shop Now </button>
+className='border-2 md:w-[200px] md:py-4 flex items-center justify-center text-white hover:bg-yellow-500
+ rounded-lg
+w-[100px]
+'> 
+<ShoppingBag className='md:flex hidden'/>Shop Now
+ </button>
 
-<Link to='/explore'>
-<div className='border-2  w-[200px] flex items-center justify-center  text-white py-5  hover:bg-yellow-500 hover:text-gray-800
-active:scale-95
-transition duration-300 rounded-lg'><ArrowRight /> Explore Collection </div>
-</Link>
+<button onClick={()=>{
+  navigate('/explore');
+}}
+className='border-2 md:w-[200px] flex items-center justify-center text-white hover:bg-yellow-500
+ rounded-lg
+w-[100px]
+'> 
+<ShoppingBag className='md:flex hidden'/>Shop Now
+ </button>
+
 </div>
 </div>
 
 
 
-<div className='w-1/2 flex relative'>
+<div className='md:flex hidden w-[40vw] pl-30   '>
  
   <img src={model1} alt="" 
-  className='object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,0.8)] h-[80vh] absolute top-30 left-30'/>
+  className='h-[65vh] mt-25'/>
 
-   <img src={model2} alt="" 
-  className='ml-20 h-[85vh] object-cover  drop-shadow-[0_20px_30px_rgba(0,0,0,0.8)] absolute top-15 right-0   '/>
-</div>
+  </div>
+
 
     </div>
   )

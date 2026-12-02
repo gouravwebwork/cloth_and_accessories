@@ -68,7 +68,7 @@ function Login() {
   }, [formData])
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
+    <div className=" md:mt-20 py-10 flex items-center justify-center bg-gray-100">
       <div className="w-full max-w-md bg-white shadow-lg rounded-xl p-8">
         <h1 className="text-3xl font-bold text-center mb-6">
           Welcome Back

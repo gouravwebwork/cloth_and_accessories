@@ -76,32 +76,33 @@ function ProductUpload() {
 
 
     return (
-        <div className='h-screen w-screen bg-blue-500 flex justify-center items-center'>
-            <div className='h-[70vh] w-[90vw] bg-blue-700 mt-20 px-10 rounded-xl shadow-2xl shadow-white/40'>
-                <h1 className='text-3xl font-semibold text-yellow-300 my-6'>Add Products</h1>
+        <div className='h-screen w-screen  flex justify-center items-center'>
+            <div className='h-[70vh] w-[90vw] border mt-20 px-10 rounded-xl shadow-2xl shadow-white/40
+[box-shadow:rgba(50,50,93,0.25)_0px_30px_60px_-12px_inset,rgba(0,0,0,0.3)_0px_18px_36px_-18px_inset]'>
+                <h1 className='text-3xl font-semibold  my-6'>Add Products</h1>
                 <form onSubmit={handleSubmit} className='grid grid-cols-3 gap-10'>
                     <input type="text"
                         onChange={handleTyping}
                         value={product.productName}
                         name="productName"
                         placeholder='Product Name'
-                        className='border text-white placeholder:text-white py-2 pl-4 rounded-xl'
+                        className='border   py-2 pl-4 rounded-xl'
                     />
                     <input type="number"
                         onChange={handleTyping}
                         value={product.productPrice}
                         name='productPrice'
                         placeholder='Product Price'
-                        className='border text-white placeholder:text-white py-2 pl-4 rounded-xl'
+                        className='border py-2 pl-4 rounded-xl'
                     />
                     <select
                         onChange={handleTyping}
                         value={product.productCategory}
                         name="productCategory"
-                        className="border text-white py-2 pl-4 rounded-xl bg-blue-700"
+                        className="border py-2 pl-4 rounded-xl "
                     >
                         <option value="">Select Category</option>
-                       <option value="Cloth">Cloths</option>
+                        <option value="Cloth">Cloths</option>
                         <option value="Accessories">Accessories</option>
                     </select>
                     <input type="text"
@@ -109,25 +110,25 @@ function ProductUpload() {
                         value={product.productDescription}
                         name="productDescription"
                         placeholder='Product Description'
-                        className='border text-white placeholder:text-white py-2 pl-4 rounded-xl'
+                        className='border py-2 pl-4 rounded-xl'
                     />
                     <input type="number"
                         onChange={handleTyping}
                         value={product.productStock}
                         name="productStock"
                         placeholder='Product Stock'
-                        className='border text-white placeholder:text-white py-2 pl-4 rounded-xl'
+                        className='border py-2 pl-4 rounded-xl'
                     />
                     <input type="file"
                         ref={imageRef}
                         onChange={handleImage}
                         name='productImage'
                         placeholder='Product Image'
-                        className='border text-white placeholder:text-white py-2 pl-4 rounded-xl'
+                        className='border py-2 pl-4 rounded-xl'
                     />
 
 
-                    <button className=' border w-50 py-2 rounded-full text-white text-xl bg-yellow-500'>Upload Product</button>
+                    <button className=' border w-50 py-2 rounded-full text-xl'>Upload Product</button>
                 </form>
 
 

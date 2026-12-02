@@ -2,7 +2,7 @@ import React from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import HomePage from './pages/HomePage'
-import MensProduct from './pages/MensProduct'
+import MensProduct from './pages/ShoppingPage'
 
 import Footer from './components/Footer'
 import About from './pages/About'

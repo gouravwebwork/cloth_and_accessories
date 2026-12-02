@@ -26,13 +26,13 @@ function MensProduct() {
 
   return (
     <div className=' flex flex-col gap-5'>
-      <h1 className='text-white text-5xl ml-7'>Men's Product </h1>
+      <h1 className='text-white md:text-5xl md:ml-7 ml-4 text-4xl'>Men's Product </h1>
    
-        <div className=' text-green rounded-md grid grid-cols-5  '>
+        <div className=' text-green rounded-md grid md:grid-cols-5 grid-cols-2 gap-2 mx-5  '>
           {product.map((product) => (
             <div key={product._id} className='py-2 w-[200px] border bg-white rounded-md mx-auto'>
               <img src={`http://localhost:3000/${product.productImage}`}
-                className='h-[150px] w-[180px]  rounded-20 rounded-md'
+                className='h-[150px] w-[180px] mx-auto  rounded-20 rounded-md'
               />
 
               <p className=' text-xl font-semibold ml-3'>{product.productName}</p>

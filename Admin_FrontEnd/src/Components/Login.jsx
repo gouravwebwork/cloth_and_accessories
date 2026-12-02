@@ -63,28 +63,18 @@ function Login() {
   
 
   return (
-    <div className=" relative h-screen w-screen overflow-hidden">
+    <div className=" relative  w-screen overflow-hidden flex justify-center ">
 
-      {/* Background Image */}
-      <img
-        src={background}
-        alt="Background"
-        className="absolute inset-0 h-full w-full object-cover"
-      />
 
-      {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-black/55"></div>
 
-      {/* Login Box */}
-      <div className="relative z-10 flex h-full w-full items-center justify-center mt-10">
-
-        <div className="w-[380px]  rounded-2xl border border-white/20 bg-white/10 p-10 text-white shadow-2xl backdrop-blur-md">
+        <div className="w-[380px] py10 mb-20 mt-25  rounded-2xl border
+        [box-shadow:rgba(50,50,93,0.25)_0px_30px_60px_-12px_inset,rgba(0,0,0,0.3)_0px_18px_36px_-18px_inset]">
 
           <h1 className="text-center text-3xl font-bold">
             Admin Login
           </h1>
 
-          <p className="mt-2 mb-8 text-center text-sm text-white/70">
+          <p className="mt-2 text-center text-sm text-white/70">
             Login to access your admin panel
           </p>
 
@@ -92,7 +82,7 @@ function Login() {
 
             {/* Email */}
             <div className="flex flex-col gap-2">
-              <label className="text-sm font-medium">
+              <label className="text-sm font-medium ml-10">
                 Email
               </label>
 
@@ -101,13 +91,13 @@ function Login() {
                 value={login.email}
                 type="email"
                 placeholder="Enter your email"
-                className="rounded-lg border border-white/30 bg-white/10 px-4 py-3 text-white outline-none placeholder:text-white/50 focus:border-white/70"
+                className="rounded-lg border w-80 m-auto px-4 py-3  outline-none  focus:border-white/70"
               />
             </div>
 
             {/* Password */}
             <div className="flex flex-col gap-2">
-              <label className="text-sm font-medium">
+              <label className="text-sm font-medium ml-10">
                 Password
               </label>
 
@@ -116,18 +106,19 @@ function Login() {
                 value={login.password}
                 type="password"
                 placeholder="Enter your password"
-                className="rounded-lg border border-white/30 bg-white/10 px-4 py-3 text-white outline-none placeholder:text-white/50 focus:border-white/70"
+                className="rounded-lg border w-80 m-auto px-4 py-3 focus:border-white/70"
               />
             </div>
 
             {/* Button */}
             <button
               type="submit"
-              className="mt-2 rounded-lg bg-white py-3 font-semibold text-gray-900 transition hover:-translate-y-0.5 hover:bg-gray-200"
+              className="mt-2 rounded-lg w-80 border m-auto py-3 font-semibold text-gray-900 transition hover:-translate-y-0.5 hover:bg-gray-200"
             >
               Login
             </button>
-            <div className="flex gap-2">
+
+            <div className="flex justify-center gap-5 mb-10">
               <h3 className="ml-10">If you are not register? </h3>
               <Link to='/register'>
                 <h3 className="text-yellow-400">Register</h3>
@@ -136,8 +127,6 @@ function Login() {
           </form>
 
         </div>
-
-      </div>
 
     </div>
   );

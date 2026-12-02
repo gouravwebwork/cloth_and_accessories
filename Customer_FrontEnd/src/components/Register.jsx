@@ -65,7 +65,7 @@ function Register() {
     }
 
     return (
-        <div className='flex justify-center w-screen py-30   bg-gray-200'>
+        <div className='flex justify-center w-screen mt-20 py-5   bg-gray-200'>
             <div className='w-120 text-center rounded-xl pb-10 bg-white'>
                 <form onSubmit={submitHandler}
                     className='flex flex-col items-center gap-5'>

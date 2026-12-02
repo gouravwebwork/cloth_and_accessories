@@ -4,7 +4,7 @@ import axios from "axios";
 import { AppContext } from "../context/AppContext";
 import { useNavigate } from "react-router-dom";
 
-function MensAccessories() {
+function MensProduct() {
   const navigate = useNavigate();
 
   const [accessories, setAccessories] = useState([]);
@@ -41,7 +41,7 @@ function MensAccessories() {
   );
 
   return (
-    <div className="grid grid-cols-5 gap-5 mx-10 mt-30">
+    <div className="grid md:grid-cols-5 grid-cols-2 gap-5 md:mt-25 mt-5 mb-4 mx-5 ">
 
       {filteredAccessories.map((elem) => (
 
@@ -65,10 +65,10 @@ function MensAccessories() {
             ₹{elem.productPrice}
           </p>
 
-          <div className="flex justify-between">
+          <div className="flex justify-between ">
             <button
               onClick={() => addToCart(elem)}
-              className="bg-yellow-500 px-2 rounded-md m-2 hover:bg-green-600 hover:text-white"
+              className="bg-yellow-300 px-2 rounded-md m-2 hover:bg-green-600 hover:text-white"
             >
               Add-To-Cart
             </button>
@@ -77,7 +77,7 @@ function MensAccessories() {
                 buyProduct(elem);
                 navigate("/checkOut");
               }}
-              className="bg-yellow-500 px-2 rounded-md m-2 hover:bg-green-600 hover:text-white"
+              className="bg-yellow-300 px-2 rounded-md m-2 hover:bg-green-600 hover:text-white"
             >
               Buy
             </button>
@@ -91,5 +91,5 @@ function MensAccessories() {
   );
 }
 
-export default MensAccessories;
+export default MensProduct;
 

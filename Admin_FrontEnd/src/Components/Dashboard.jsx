@@ -80,7 +80,6 @@ function Dashboard() {
       });
       if (res.data.success) {
         setRecentOrders(res.data.orders);
-        console.log(res);
       }
     } catch (error) {
       alert(error.res.data.message);
@@ -107,114 +106,104 @@ function Dashboard() {
 
 
   return (
-    <div className='pb-10 h-screen  bg-blue-600 flex  gap-10'>
+    <div className="w-full  h-screen flex flex-col 
+    ">
 
-      <div className=' mt-20 py-10 px-10 w-[20vw] h-[86vh] bg-blue-700 flex flex-col justify-between '>
 
-        <div className=''>
-          <Link className='text-white text-2xl underline'>Slider</Link>
-        </div>
-
-        <div className='flex flex-col gap-3'>
-          <Link className='text-white text-2xl underline'>Dashboard</Link>
-          <Link className='text-white text-2xl underline'>Products</Link>
-          <Link className='text-white text-2xl underline'>Orders</Link>
-          <Link className='text-white text-2xl underline'>Users</Link>
-        </div>
-
-        <div>
-          <Link className='text-white text-2xl underline '>Logout</Link>
-        </div>
-
-      </div>
       <div>
-        <h1 className='mt-20 text-5xl text-yellow-400 underline'>Dashboard</h1>
-
-        <div className='flex mt-5 gap-20 sticky top-20 bg-blue-600'>
-          <div className='h-40 w-40 bg-blue-700  rounded-xl flex  items-center gap-6 flex-col pt-2 text-white'>
-            <h1 className='text-2xl text-yellow-300'>Total Products</h1>
-            <h1 className='text-5xl font-semibold '>{adminProduct.length}</h1>
-          </div>
-          <div className='h-40 w-40 bg-blue-700  rounded-xl flex  items-center gap-6 flex-col pt-2 text-white'>
-            <h1 className='text-2xl text-yellow-300'>Total Orders</h1>
-            <h1 className='text-5xl font-semibold'>{adminTotalOrders}</h1>
-          </div>
-          <div className='h-40 w-40 bg-blue-700  rounded-xl flex  items-center gap-6 flex-col pt-2 text-white'>
-            <h1 className='text-2xl text-yellow-300'>Users</h1>
-            <h1 className='text-5xl font-semibold'>{adminTotalUsers}</h1>
-          </div>
-          <div className='h-40 w-40 bg-blue-700 rounded-xl flex items-center gap-6 flex-col pt-2 text-white'>
-            <h1 className='text-2xl text-yellow-300'>Revenue</h1>
-            <h1 className='text-5xl font-semibold'>{adminTotalRevenues}</h1>
-          </div>
-        </div>
-
-
-
-
-        <h1 className=' text-5xl text-yellow-400 underline sticky top-60 bg-blue-600'>Recent Order's</h1>
-
-
-    {/* Heading - sirf ek baar */}
-<div className='flex justify-between mt-5 border-2 border-yellow-300 gap-10 w-[75vw] py-3 sticky top-72 bg-blue-600'>
-
-    <div className='text-3xl text-yellow-300'>
-        Customer ID
-    </div>
-
-    <div className='text-3xl text-yellow-300'>
-        Product
-    </div>
-
-    <div className='text-3xl text-yellow-300'>
-        Customer
-    </div>
-
-    <div className='text-3xl text-yellow-300'>
-        Amount
-    </div>
-
-    <div className='text-3xl text-yellow-300'>
-        Status
-    </div>
-
-</div>
-
-
-{/* Orders - sirf data repeat hoga */}
-{recentOrders.map((order) => (
-
-    <div
-        key={order._id}
-        className='flex justify-between   w-[75vw] mt-5 '
-    >
-
-        <div className='text-xl text-white w-[12vw] pl-2'>
-            #{order._id.slice(-6)}
-        </div>
-
-        <div className='text-xl text-white w-[12vw]  pl-20 '>
-            Shirt
-        </div>
-
-        <div className='text-xl text-white w-[12vw] ml-20 pl-5  bg-red-400'>
-            {order.name}
-        </div>
-
-        <div className='text-xl text-white w-[12vw] pl-14 bg-red-600'>
-            ₹{order.totalPrice}
-        </div>
-
-        <div className='text-xl text-white w-[12vw] pl-18'>
-            {order.orderStatus}
-        </div>
-
-    </div>
-
-))}
-
+        <h1 className=' mt-24 ml-15 text-4xl '>Admin Dashboard</h1>
 
       </div>
+
+      <div className='flex  justify-between px-5 mx-10 rounded-xl py-6'>
+
+        <div className='h-40 w-40 bg-white border-1 rounded-xl flex  items-center gap-6 flex-col pt-2 '>
+          <h1 className='text-2xl '>Total Products</h1>
+          <h1 className='text-5xl font-semibold text-black'>{adminProduct.length}</h1>
+        </div>
+
+        <div className='h-40 w-40 border-1  rounded-xl flex  items-center gap-6 flex-col pt-2'>
+          <h1 className='text-2xl '>Total Orders</h1>
+          <h1 className='text-5xl font-semibold'>{adminTotalOrders}</h1>
+        </div>
+
+        <div className='h-40 w-40   rounded-xl flex  items-center gap-6 flex-col pt-2 border-1'>
+          <h1 className='text-2xl '>Users</h1>
+          <h1 className='text-5xl font-semibold'>{adminTotalUsers}</h1>
+        </div>
+
+        <div className='h-40 w-40  rounded-xl flex items-center gap-6 flex-col pt-2 border-1'>
+          <h1 className='text-2xl '>Total-Sales</h1>
+          <h1 className='text-5xl font-semibold'>{adminTotalRevenues}</h1>
+        </div>
+
+      </div>
+
+
+
+
+      <h1 className=' text-4xl  ml-15 my-2'>Recent Order's</h1>
+
+
+      {/* Heading - sirf ek baar */}
+      <div className=' flex justify-around border-y-2 mb-2  '>
+
+        <div className='text-3xl '>
+          Customer ID
+        </div>
+
+        <div className='text-3xl '>
+          Product
+        </div>
+
+        <div className='text-3xl '>
+          Customer
+        </div>
+
+        <div className='text-3xl '>
+          Amount
+        </div>
+
+        <div className='text-3xl '>
+          Status
+        </div>
+
+      </div>
+
+
+      {/* Orders - sirf data repeat hoga */}
+      {recentOrders.map((order) => (
+
+        <div
+          key={order._id}
+          className='flex justify-around gap-5 border-b  '
+        >
+          <div className='text-xl '>
+            {`#...${order._id.slice(-6)}`}
+          </div>
+
+          <div className='text-xl ml-15  '>
+            Shirt
+          </div>
+
+          <div className='text-xl  '>
+            {order.name}
+          </div>
+
+          <div className='text-xl   '>
+            ₹{order.totalPrice}
+          </div>
+
+          <div className='text-xl '>
+            {order.orderStatus}
+          </div>
+
+        </div>
+
+      ))}
+
+
+
     </div>
   )
 }

@@ -61,28 +61,16 @@ function Register() {
 
 
   return (
-    <div className="relative  w-screen overflow-hidden">
+    <div className="flex justify-center item-center">
 
-      {/* Background */}
-      <img
-        src={background}
-        alt="Background"
-        className="absolute inset-0 h-full w-full object-cover"
-      />
-
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-black/55"></div>
-
-      {/* Register Box */}
-      <div className="relative z-10 flex  w-full items-center justify-center px-4 mt-15 mb-20 ">
-
-        <div className="w-full max-w-[420px] rounded-2xl border border-white/20 bg-white/10 p-8 text-white shadow-2xl backdrop-blur-md">
+ <div className="px-10 py-5 mt-22 rounded-2xl border  shadow-2xl backdrop-blur-md
+ [box-shadow:rgba(50,50,93,0.25)_0px_30px_60px_-12px_inset,rgba(0,0,0,0.3)_0px_18px_36px_-18px_inset]">
 
           <h1 className="text-center text-3xl font-bold ">
             Admin Register
           </h1>
 
-          <p className="mt-2 mb-2 text-center text-sm text-white/70">
+          <p className=" text-center text-sm text-white/70">
             Create your admin account
           </p>
 
@@ -90,7 +78,7 @@ function Register() {
 
             {/* Name */}
             <div className="flex flex-col gap-1">
-              <label className="text-sm font-medium">
+              <label className="text-sm font-medium ">
                 Full Name
               </label>
 
@@ -100,7 +88,7 @@ function Register() {
                 value={admin.name}
                 type="text"
                 placeholder="Enter your name"
-                className="rounded-lg border border-white/30 bg-white/10 px-4 py-3 text-white outline-none placeholder:text-white/50 focus:border-white/80"
+                className="rounded-lg border w-80  px-4 py-3 outline-none"
               />
             </div>
 
@@ -116,7 +104,7 @@ function Register() {
                 value={admin.email}
                 type="email"
                 placeholder="Enter your email"
-                className="rounded-lg border border-white/30 bg-white/10 px-4 py-3 text-white outline-none placeholder:text-white/50 focus:border-white/80"
+                className="rounded-lg border w-80 bg-white/10 px-4 py-3  focus:border-white/80"
               />
             </div>
 
@@ -132,7 +120,7 @@ function Register() {
                 value={admin.password}
                 type="password"
                 placeholder="Enter your password"
-                className="rounded-lg border border-white/30 bg-white/10 px-4 py-3 text-white outline-none placeholder:text-white/50 focus:border-white/80"
+                className="rounded-lg border w-80 bg-white/10 px-4 py-3"
               />
             </div>
 
@@ -148,23 +136,23 @@ function Register() {
                 value={admin.confirmPassword}
                 type="password"
                 placeholder="Confirm your password"
-                className="rounded-lg border border-white/30 bg-white/10 px-4 py-3 text-white outline-none placeholder:text-white/50 focus:border-white/80"
+                className="rounded-lg border w-80  bg-white/10 px-4 py-3 focus:border-white/80"
               />
             </div>
 
             {/* Register Button */}
             <button
               type="submit"
-              className="mt-2 rounded-lg bg-white py-3 font-semibold text-gray-900 transition hover:-translate-y-0.5 hover:bg-gray-200"
+              className="mt-2 rounded-lg bg-gray-300 py-3 font-semibold text-gray-900 transition hover:-translate-y-0.5 hover:bg-yellow-400"
             >
               Create Account
             </button>
 
           </form>
 
-          <p className="mt-4 text-center text-sm text-white/70">
+          <p className=" text-center text-sm ">
             Already have an account?
-            <span className="ml-1 cursor-pointer font-semibold text-yellow-400 hover:underline">
+            <span className="ml-1 cursor-pointer font-semibold  hover:underline">
               <Link to='/login'>
                 Login
               </Link>
@@ -172,8 +160,6 @@ function Register() {
           </p>
 
         </div>
-
-      </div>
 
     </div>
   );
